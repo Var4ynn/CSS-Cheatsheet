@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Referanse • Komplett Utviklerveiledning</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #0f3460;
+            --accent: #e94560;
+            --accent-light: #ff6b7a;
+            --bg-light: #f8f9fa;
+            --bg-dark: #16213e;
+            --text-primary: #1a1a2e;
+            --text-secondary: #636e72;
+            --border: #e0e0e0;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --code-bg: #2d3436;
+            --code-text: #e8f0fe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 60px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header h1 {
+            font-size: 3em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* SEARCH & FILTER */
+        .controls {
+            background: white;
+            padding: 20px 40px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 180px;
+            z-index: 99;
+        }
+
+        .controls-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 40px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.1em;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 16px;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+
+        .filter-btn:hover {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .filter-btn.active {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* SECTION */
+        .section {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--primary);
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e74c3c;
+            display: inline-block;
+        }
+
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        /* PROPERTY CARD */
+        .prop-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            border: 2px solid var(--border);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .prop-card:nth-child(1) { animation-delay: 0.05s; }
+        .prop-card:nth-child(2) { animation-delay: 0.1s; }
+        .prop-card:nth-child(3) { animation-delay: 0.15s; }
+        .prop-card:nth-child(4) { animation-delay: 0.2s; }
+        .prop-card:nth-child(n+5) { animation-delay: 0.25s; }
+
+        .prop-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+
+        .prop-card:hover::before {
+            left: 100%;
+        }
+
+        .prop-card:hover {
+            border-color: #e74c3c;
+            box-shadow: 0 12px 32px rgba(231, 76, 60, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .prop-name {
+            font-family: 'Courier New', monospace;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .prop-category {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .prop-description {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .prop-example {
+            background: var(--code-bg);
+            color: var(--code-text);
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            margin-bottom: 12px;
+            overflow-x: auto;
+            position: relative;
+            z-index: 2;
+            line-height: 1.4;
+        }
+
+        .prop-values {
+            font-size: 0.9em;
+            color: var(--text-secondary);
+            background: rgba(231, 76, 60, 0.05);
+            padding: 10px;
+            border-left: 3px solid #e74c3c;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+
+        .copy-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .copy-btn:hover {
+            background: #c0392b;
+            transform: scale(1.02);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e74c3c;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c0392b;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            header p {
+                font-size: 1em;
+            }
+
+            .controls-wrapper {
+                flex-direction: column;
+            }
+
+            .search-box {
+                min-width: unset;
+            }
+
+            .filter-buttons {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .props-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.6em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-content">
+            <h1>CSS Referanse</h1>
+            <p>Komplett veiledning til CSS-egenskaper, velgere og stylingtekniker</p>
+        </div>
+    </header>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <div class="controls-wrapper">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" placeholder="Søk etter egenskaper, velgere..." />
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCategory('all')">Alle</button>
+                <button class="filter-btn" onclick="filterCategory('selectors')">Velgere</button>
+                <button class="filter-btn" onclick="filterCategory('text')">Tekst</button>
+                <button class="filter-btn" onclick="filterCategory('box')">Boks</button>
+                <button class="filter-btn" onclick="filterCategory('colors')">Farger</button>
+                <button class="filter-btn" onclick="filterCategory('layout')">Layout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div id="content"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>📚 CSS Referanseguide • Komplett dokumentasjon</p>
+        <p>Lær CSS og lag vakre, responsive nettsider</p>
+    </footer>
+
+    <script>
+        const CSS_DATA = {
+            selectors: [
+                {
+                    name: 'Elementvelger',
+                    desc: 'Velger alle elementer av en bestemt type',
+                    code: 'p { color: blue; }\nh1 { font-size: 2em; }',
+                    values: 'p, div, span, h1-h6, a, img, etc.'
+                },
+                {
+                    name: '.class Velger',
+                    desc: 'Velger elementer med en bestemt klasse',
+                    code: '.highlight { background-color: yellow; }\n.active { color: green; }',
+                    values: '.klassenavn (kan brukes mange ganger)'
+                },
+                {
+                    name: '#id Velger',
+                    desc: 'Velger element med bestemt ID (unik)',
+                    code: '#header { background-color: navy; }\n#footer { text-align: center; }',
+                    values: '#idnavn (må være unik)'
+                },
+                {
+                    name: 'Attributtvelger',
+                    desc: 'Velger elementer med bestemt attributt',
+                    code: 'input[type="text"] { padding: 10px; }\na[href*="example"] { color: red; }',
+                    values: '[attr], [attr="verdi"], [attr*="verdi"]'
+                },
+                {
+                    name: 'Etterkommevelger',
+                    desc: 'Velger elementer inne i andre elementer',
+                    code: 'div p { color: blue; }\n.container span { font-weight: bold; }',
+                    values: 'parent child (plass-atskilt)'
+                },
+                {
+                    name: 'Barnevelger',
+                    desc: 'Velger bare direkte barn',
+                    code: 'ul > li { list-style: none; }\ndiv > p { margin: 10px; }',
+                    values: 'parent > child'
+                },
+                {
+                    name: 'Pseudo-klasser',
+                    desc: 'Velger elementer i bestemt tilstand',
+                    code: 'a:hover { color: red; }\ninput:focus { border-color: blue; }\nli:first-child { font-weight: bold; }',
+                    values: ':hover, :focus, :active, :visited, :first-child'
+                },
+                {
+                    name: 'Pseudo-elementer',
+                    desc: 'Styler spesifikke deler av elementer',
+                    code: 'p::before { content: "→ "; color: red; }\np::after { content: " ←"; }\np::first-line { font-weight: bold; }',
+                    values: '::before, ::after, ::first-line, ::first-letter'
+                }
+            ],
+            text: [
+                {
+                    name: 'color',
+                    desc: 'Setter tekstfarge',
+                    code: 'p { color: blue; }\np { color: #FF5733; }\np { color: rgb(255, 87, 51); }',
+                    values: 'fargenavn, hex, rgb, hsl'
+                },
+                {
+                    name: 'font-size',
+                    desc: 'Setter størrelsen på tekst',
+                    code: 'h1 { font-size: 2em; }\np { font-size: 16px; }\n.small { font-size: 0.8rem; }',
+                    values: 'px, em, rem, %, pt'
+                },
+                {
+                    name: 'font-weight',
+                    desc: 'Setter tjukkelsen på tekst',
+                    code: 'h1 { font-weight: bold; }\np { font-weight: 700; }\n.light { font-weight: 300; }',
+                    values: 'normal, bold, 100-900 (steg 100)'
+                },
+                {
+                    name: 'font-family',
+                    desc: 'Setter skrifttypen',
+                    code: 'body { font-family: Arial, sans-serif; }\n.serif { font-family: Georgia, serif; }',
+                    values: 'skriftnavn, serif, sans-serif, monospace'
+                },
+                {
+                    name: 'text-align',
+                    desc: 'Justerer tekst horisontalt',
+                    code: 'h1 { text-align: center; }\np { text-align: left; }\n.justify { text-align: justify; }',
+                    values: 'left, center, right, justify'
+                },
+                {
+                    name: 'text-decoration',
+                    desc: 'Legger til dekorasjon på tekst',
+                    code: 'a { text-decoration: none; }\n.underline { text-decoration: underline; }\n.line-through { text-decoration: line-through; }',
+                    values: 'none, underline, overline, line-through'
+                },
+                {
+                    name: 'line-height',
+                    desc: 'Setter mellomrom mellom linjer',
+                    code: 'p { line-height: 1.6; }\n.spaced { line-height: 2; }\n.compact { line-height: 1.2; }',
+                    values: 'normal, tall (1.5, 2), px, em'
+                },
+                {
+                    name: 'letter-spacing',
+                    desc: 'Setter mellomrom mellom tegn',
+                    code: 'h1 { letter-spacing: 2px; }\n.spread { letter-spacing: 0.1em; }',
+                    values: 'normal, px, em'
+                }
+            ],
+            box: [
+                {
+                    name: 'margin',
+                    desc: 'Lager plass utenfor et element',
+                    code: 'p { margin: 20px; }\n.box { margin: 10px 20px; }\n.custom { margin: 10px 20px 30px 40px; }',
+                    values: 'px, em, %, auto (forkortelse: top right bottom left)'
+                },
+                {
+                    name: 'padding',
+                    desc: 'Lager plass innenfor et element',
+                    code: 'div { padding: 20px; }\n.box { padding: 10px 20px; }\n.custom { padding: 10px 20px 30px 40px; }',
+                    values: 'px, em, % (forkortelse: top right bottom left)'
+                },
+                {
+                    name: 'border',
+                    desc: 'Lager grense rundt element',
+                    code: 'div { border: 2px solid black; }\n.thick { border: 5px dashed red; }\n.dotted { border: 1px dotted gray; }',
+                    values: 'bredde stil farge (solid, dashed, dotted, double)'
+                },
+                {
+                    name: 'border-radius',
+                    desc: 'Avrunder hjørnene på element',
+                    code: 'div { border-radius: 10px; }\n.circle { border-radius: 50%; }\n.pill { border-radius: 25px; }',
+                    values: 'px, %, eller 4 verdier (top-left top-right bottom-right bottom-left)'
+                },
+                {
+                    name: 'width & height',
+                    desc: 'Setter størrelsen på element',
+                    code: 'div { width: 100%; height: 200px; }\n.box { width: 300px; height: auto; }',
+                    values: 'px, %, em, vw, vh, auto'
+                },
+                {
+                    name: 'box-shadow',
+                    desc: 'Legger til skyggeeffekt på element',
+                    code: 'div { box-shadow: 0 4px 8px rgba(0,0,0,0.2); }\n.deep { box-shadow: 0 10px 30px rgba(0,0,0,0.3); }',
+                    values: 'offset-x offset-y blur-radius spread-radius farge'
+                },
+                {
+                    name: 'overflow',
+                    desc: 'Kontrollerer hva som skjer med overflytende innhold',
+                    code: 'div { overflow: hidden; }\n.scroll { overflow: auto; }\n.visible { overflow: visible; }',
+                    values: 'visible, hidden, scroll, auto'
+                },
+                {
+                    name: 'box-sizing',
+                    desc: 'Definerer hvordan bredde og høyde beregnes',
+                    code: '* { box-sizing: border-box; }\ndiv { width: 100%; padding: 20px; }',
+                    values: 'content-box (standard), border-box'
+                }
+            ],
+            colors: [
+                {
+                    name: 'background-color',
+                    desc: 'Setter bakgrunnsfarge på element',
+                    code: 'body { background-color: #f0f0f0; }\n.highlight { background-color: yellow; }',
+                    values: 'fargenavn, hex, rgb, rgba, hsl'
+                },
+                {
+                    name: 'color',
+                    desc: 'Setter tekstfarge',
+                    code: 'p { color: #333333; }\n.error { color: red; }\n.success { color: green; }',
+                    values: 'fargenavn, hex, rgb, hsl'
+                },
+                {
+                    name: 'background-image',
+                    desc: 'Setter bakgrunnsbilde',
+                    code: 'div { background-image: url("image.jpg"); }\n.gradient { background-image: linear-gradient(to right, red, blue); }',
+                    values: 'url("path"), linear-gradient(), radial-gradient()'
+                },
+                {
+                    name: 'opacity',
+                    desc: 'Setter gjennomsiktighet på element',
+                    code: 'img { opacity: 0.8; }\n.faded { opacity: 0.5; }\n.transparent { opacity: 0; }',
+                    values: '0 (fullstendig gjennomsiktig) til 1 (fullt ugjennomsiktig)'
+                },
+                {
+                    name: 'rgba()',
+                    desc: 'Setter farge med gjennomsiktighet',
+                    code: 'div { background-color: rgba(255, 0, 0, 0.5); }\n.semi { color: rgba(0, 0, 0, 0.7); }',
+                    values: 'rgba(rød, grønn, blå, alpha) - 0-255 eller %, alpha 0-1'
+                },
+                {
+                    name: 'gradient',
+                    desc: 'Lager fargeovergang',
+                    code: 'div { background: linear-gradient(90deg, red, blue); }\n.radial { background: radial-gradient(circle, yellow, blue); }',
+                    values: 'linear-gradient(retning, farge1, farge2, ...)'
+                },
+                {
+                    name: 'box-shadow (farge)',
+                    desc: 'Farget skyggeeffekt',
+                    code: 'div { box-shadow: 0 4px 8px rgba(255, 0, 0, 0.5); }',
+                    values: 'x y blur spread farge'
+                },
+                {
+                    name: 'text-shadow',
+                    desc: 'Skyggeeffekt på tekst',
+                    code: 'h1 { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); }\n.glow { text-shadow: 0 0 10px rgba(0, 255, 0, 0.8); }',
+                    values: 'offset-x offset-y blur-radius farge'
+                }
+            ],
+            layout: [
+                {
+                    name: 'display',
+                    desc: 'Kontrollerer hvordan element vises',
+                    code: 'span { display: block; }\ndiv { display: inline; }\n.flex { display: flex; }\n.grid { display: grid; }',
+                    values: 'block, inline, inline-block, flex, grid, none'
+                },
+                {
+                    name: 'position',
+                    desc: 'Definerer hvordan element posisjoneres',
+                    code: 'div { position: relative; top: 10px; }\n.fixed { position: fixed; top: 0; }',
+                    values: 'static (standard), relative, absolute, fixed, sticky'
+                },
+                {
+                    name: 'flexbox (display: flex)',
+                    desc: 'Lager fleksible layouts enkelt',
+                    code: '.container { display: flex; justify-content: center; align-items: center; gap: 20px; }',
+                    values: 'justify-content, align-items, flex-direction, gap'
+                },
+                {
+                    name: 'grid (display: grid)',
+                    desc: 'Lager komplekse grid-layouts',
+                    code: '.container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }',
+                    values: 'grid-template-columns, grid-template-rows, gap'
+                },
+                {
+                    name: 'float',
+                    desc: 'Flyter elementer til venstre eller høyre (gammel)',
+                    code: 'img { float: left; margin-right: 20px; }\n.clear { clear: both; }',
+                    values: 'left, right, none'
+                },
+                {
+                    name: 'z-index',
+                    desc: 'Kontrollerer stableingsrekkefølge',
+                    code: '.background { z-index: 1; }\n.foreground { z-index: 10; }',
+                    values: 'heltall (høyere = øverst), auto'
+                },
+                {
+                    name: 'transform',
+                    desc: 'Bruker 2D/3D transformasjoner',
+                    code: 'div { transform: rotate(45deg); }\n.scale { transform: scale(1.5); }\n.translate { transform: translateX(20px); }',
+                    values: 'rotate(), scale(), translateX(), translateY(), skew()'
+                },
+                {
+                    name: 'transition',
+                    desc: 'Animerer endringer jevnt',
+                    code: 'a { transition: color 0.3s ease; }\na:hover { color: red; }',
+                    values: 'egenskap varighet timing-function forsinkelse'
+                }
+            ]
+        };
+
+        let currentFilter = 'all';
+
+        // Render properties
+        function render() {
+            const contentDiv = document.getElementById('content');
+            contentDiv.innerHTML = '';
+
+            const categories = Object.keys(CSS_DATA);
+            categories.forEach(category => {
+                if (currentFilter !== 'all' && currentFilter !== category) return;
+
+                const titles = {
+                    'selectors': 'Velgere',
+                    'text': 'Tekst- og skriftegenskaper',
+                    'box': 'Boksmodell og størrelse',
+                    'colors': 'Farger og bakgrunner',
+                    'layout': 'Layout og posisjonering'
+                };
+
+                const title = titles[category] || category;
+                const section = document.createElement('div');
+                section.className = 'section';
+
+                const sectionTitle = document.createElement('h2');
+                sectionTitle.className = 'section-title';
+                sectionTitle.textContent = title;
+                section.appendChild(sectionTitle);
+
+                const grid = document.createElement('div');
+                grid.className = 'props-grid';
+
+                CSS_DATA[category].forEach(prop => {
+                    const card = createPropCard(prop);
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                contentDiv.appendChild(section);
+            });
+        }
+
+        function createPropCard(prop) {
+            const card = document.createElement('div');
+            card.className = 'prop-card';
+            card.innerHTML = `
+                <div class="prop-name">${prop.name}</div>
+                <div class="prop-category">${currentFilter === 'all' ? 'Egenskap' : 'CSS'}</div>
+                <div class="prop-description">${prop.desc}</div>
+                <div class="prop-example">${prop.code}</div>
+                <div class="prop-values"><strong>Verdier:</strong> ${prop.values}</div>
+                <button class="copy-btn" onclick="copyCode(this, '${prop.code.replace(/'/g, "\\'")}')">📋 Kopier kode</button>
+            `;
+            return card;
+        }
+
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            render();
+        }
+
+        function copyCode(btn, code) {
+            navigator.clipboard.writeText(code).then(() => {
+                const original = btn.textContent;
+                btn.textContent = '✓ Kopiert!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = original;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('.prop-card').forEach(card => {
+                const name = card.querySelector('.prop-name').textContent.toLowerCase();
+                const desc = card.querySelector('.prop-description').textContent.toLowerCase();
+                card.style.display = (name.includes(query) || desc.includes(query)) ? '' : 'none';
+            });
+        });
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
